@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Buggu ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffecd2, #fcb69f);
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* 🔒 Tap screen overlay */
+#overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: #000000cc;
+    color: white;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    z-index: 999;
+    cursor: pointer;
+}
+
+/* Container */
+.container {
+    padding: 60px 20px;
+}
+
+/* Text */
+h1 { font-size: 38px; }
+
+p {
+    font-size: 20px;
+    max-width: 700px;
+    margin: 25px auto;
+    line-height: 1.9;
+    padding: 15px 20px;
+    background: rgba(255,255,255,0.4);
+    border-radius: 15px;
+}
+
+/* Buttons */
+button {
+    padding: 12px 25px;
+    border-radius: 25px;
+    border: none;
+    background: #ff6f61;
+    color: white;
+    margin: 10px;
+}
+
+/* Hearts */
+.heart {
+    position: fixed;
+    top: -10px;
+    color: red;
+    animation: fall linear infinite;
+}
+@keyframes fall {
+    to { transform: translateY(100vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🔒 Tap Overlay -->
+<div id="overlay" onclick="unlock()">
+    Tap karje 👀
+</div>
+
+<!-- 🎵 Music -->
+<audio id="bgMusic" loop>
+<source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+
+<h1>Oyy Buggu… Ek vaar bas aa read karje ❤️</h1>
+
+<p>
+Shayad hu evi vaat kari didhi je tane sari nai lagi…
+ane ena pachi je aapda vache misunderstanding aavye che, e vadhu feel thai che mane guilt che.
+</p>
+
+<p>
+Tu jaane che ne… hu evo nathi je tane hurt karva mangto hoi.
+Koi vaar words galat nikdi jaay… pan intentions kadach galat nathi hata.
+</p>
+
+<p>
+Tu mari life ma bas ek friend nathi tu maru Pasandida person che tuj maru badhu che…
+tu evi vyakti che jeni saathe hu badhu share karu chu bina soche.
+</p>
+
+<p>
+Jo tane thodu pan lage ke hu important chu…
+to aavu rihay nai re mani jane baccha.
+</p>
+
+<p>
+Hu ahiyaaj chu… ane taroj chu…
+bas tari taraf thi ek smile ni wait karu chu 🙂
+</p>
+
+<button onclick="startAll()">Click karje jo thodu pan love hoy mara maate 😌</button>
+
+<p id="hiddenMsg" style="display:none;">
+Jo click karyu che… to matlab tane pan farak pade che mai haate rahu k ni atle pls pls baccha i am very very 🙇❤️ ❤️
+</p>
+
+<button onclick="showLove()">Click for surprise 💫</button>
+
+<p id="loveMsg" style="display:none; font-size:22px;">
+I love you bestu jaan ❤️🫂  
+reply aapi deje… wait karistu  
+mani gai hoi to mane bi reply aapi mukje wait to karaj  
+</p>
+
+</div>
+
+<script>
+
+var music = document.getElementById("bgMusic");
+
+// 🔓 unlock on tap
+function unlock() {
+    music.play().catch(()=>{});
+    document.getElementById("overlay").style.display = "none";
+}
+
+// buttons
+function startAll() {
+    document.getElementById("hiddenMsg").style.display = "block";
+}
+
+function showLove() {
+    document.getElementById("loveMsg").style.display = "block";
+}
+
+// ❤️ falling hearts
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (2 + Math.random() * 3) + "s";
+    heart.style.fontSize = (15 + Math.random() * 20) + "px";
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 5000);
+}, 300);
+
+</script>
+
+</body>
+</html>
